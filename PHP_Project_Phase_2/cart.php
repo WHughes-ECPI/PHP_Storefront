@@ -52,6 +52,7 @@ foreach ($products as $p) {
 
 // Get the current cart contents
 $cart = cartGet();
+
 // Include the header template
 require_once __DIR__ . '/Session/header.php';
 ?>
