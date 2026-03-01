@@ -12,14 +12,14 @@ final class CartController extends Controller
 
         //Build line items with product details for rendering
         $items = [];
-        $total = 0.0;
+        $subtotal = 0.0;
 
         foreach ($cart as $productId => $quantity) {
             $product = $productModel->getById($productId);
             if (!$product) continue; //skip if product not found (shouldn't happen)
 
             $line = $quantity * $product['price'];
-            $total += $line;
+            $subtotal += $line;
 
             $items[] = [
                 'id' => $productId,
@@ -32,7 +32,7 @@ final class CartController extends Controller
 
         $this->render('cart/index', [
             'cartItems' => $items,
-            'total' => $total,
+            'subtotal' => $subtotal,
             'message' => ''
         ]);
     }

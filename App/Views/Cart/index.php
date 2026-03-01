@@ -46,17 +46,22 @@
     </table>
 
     <div class="cart-summary">
-        <p><strong>Total: $<?= number_format((float)($total ?? 0.0), 2) ?></strong></p>
+        <div class="cart-total">
+        <p><strong>Total: $<?= number_format((float)($subtotal ?? 0.0), 2) ?></strong></p>
+        </div>
 
         <div class="cart-actions">
+            <div class="cart-actions-left">
             <a class="btn" href="index.php?route=checkout">Proceed to Checkout</a>
+            <a class="btn" href="index.php?route=catalog">Continue Shopping</a>
+            </div>
 
-            <form method="post" action="index.php?route=cart/clear" class="inline-form" onsubmit="return confirm('Clear entire cart?');">
+            <form method="post" action="index.php?route=cart/clear" class="inline-form" 
+                    onsubmit="return confirm('Clear entire cart?');">
                 <button type="submit">Clear Cart</button>
             </form>
 
-            <a class="btn" href="index.php?route=catalog">Continue Shopping</a>
+
         </div>
-    </div>
 
 <?php endif; ?>
